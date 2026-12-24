@@ -1,0 +1,59 @@
+﻿{
+    "exe":  "C:\\Users\\Kikuzen\\PolyStrata\\terminal\\engine-poly\\strata-poly.exe",
+    "args":  [
+                 "--model",
+                 "C:\\Users\\Kikuzen\\PolyStrata-data\\models\\qwen4-Q2_K_XL\\Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf",
+                 "--max-context",
+                 "64000",
+                 "--expert-profile",
+                 "C:\\Users\\Kikuzen\\PolyStrata-data\\packs\\qwen4-ud-iq2_xs\\expert-profile.txt",
+                 "--kv",
+                 "q8_0",
+                 "--vram-reserve-mib",
+                 "384",
+                 "--threads",
+                 "14",
+                 "--vram-physical",
+                 "--vram-pool",
+                 "--ram-experts-mib",
+                 "3584",
+                 "--ple-direct",
+                 "--conversation-cache-mib",
+                 "2048"
+             ],
+    "cwd":  "C:\\Users\\Kikuzen\\PolyStrata\\terminal",
+    "tokenizer":  "C:\\Users\\Kikuzen\\PolyStrata-data\\packs\\qwen4-ud-iq2_xs\\tokenizer",
+    "model_name":  "qwen4-35b-a3b-ud-q2_k_xl",
+    "display_name":  "Qwen4-35B-A3B UD-Q2_K_XL",
+    "arch":  "qwen4exp",
+    "log":  "C:\\Users\\Kikuzen\\PolyStrata\\terminal\\strata-qwen4-q2kxl.log",
+    "lib_dirs":  [
+                     "C:\\Users\\Kikuzen\\PolyStrata\\terminal\\.venv\\Lib\\site-packages\\nvidia\\cu13\\bin\\x86_64"
+                 ],
+    "port":  8080,
+    "gpu":  0,
+    "gpus_asked":  true,
+    "host":  "127.0.0.1",
+    "args_written":  [
+                         "--model",
+                         "C:\\Users\\Kikuzen\\PolyStrata-data\\models\\qwen4-UD-IQ2_XS\\Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+                         "--max-context",
+                         "64000",
+                         "--expert-profile",
+                         "C:\\Users\\Kikuzen\\PolyStrata-data\\packs\\qwen4-ud-iq2_xs\\expert-profile.txt",
+                         "--kv",
+                         "q8_0",
+                         "--vram-reserve-mib",
+                         "640",
+                         "--threads",
+                         "9"
+                     ],
+    "vision":  {
+                   "exe":  "C:\\Users\\Kikuzen\\PolyStrata\\terminal\\engine-poly\\strata-vision.exe",
+                   "mmproj":  "C:\\Users\\Kikuzen\\PolyStrata-data\\models\\qwen4-Q2_K_XL\\mmproj-BF16.gguf",
+                   "model":  "C:\\Users\\Kikuzen\\PolyStrata-data\\models\\qwen4-Q2_K_XL\\Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf",
+                   "gpu":  false,
+                   "max_tokens":  1024,
+                   "threads":  10
+               }
+}

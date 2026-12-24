@@ -1,0 +1,11 @@
+node_modules/
+__pycache__/
+.venv/
+*.bak-*
+*.log
+*.err
+*.out
+auth.json
+.env
+*.tmp
+server.pid
