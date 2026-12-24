@@ -1,0 +1,285 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "model": "polystrata/qwen4-35b-a3b-ud-q2_k_xl",
+    "small_model": "ollama/qwen3.5:4b",
+    "default_agent": "qwen-coder",
+    "instructions": [
+        "AGENTS.md",
+        "C:/Users/Kikuzen/.config/opencode/QWEN4-RULES.md"
+    ],
+    "lsp": true,
+    "compaction": {
+        "auto": true,
+        "prune": true,
+        "reserved": 4000
+    },
+    "disabled_providers": [
+        "openrouter",
+        "ollama-cloud"
+    ],
+    "provider": {
+        "polystrata": {
+            "npm": "@ai-sdk/openai-compatible",
+            "name": "PolyStrata Qwen4 (local)",
+            "options": {
+                "baseURL": "http://127.0.0.1:8080/v1",
+                "apiKey": "local",
+                "timeout": 900000,
+                "headerTimeout": 900000,
+                "chunkTimeout": 300000
+            },
+            "models": {
+                "qwen4-35b-a3b-ud-q2_k_xl": {
+                    "name": "Qwen4-35B-A3B UD-Q2_K_XL (quality mode)",
+                    "tool_call": true,
+                    "reasoning": true,
+                    "capabilities": {
+                        "input": ["text", "image"],
+                        "reasoning": {
+                            "supported": true,
+                            "effort": ["none", "low", "medium", "high", "xhigh"]
+                        }
+                    },
+                    "options": {
+                        "reasoningEffort": "low"
+                    },
+                    "variants": {
+                        "fast": {
+                            "options": { "reasoningEffort": "none" }
+                        },
+                        "think": {
+                            "options": { "reasoningEffort": "high" }
+                        }
+                    },
+                    "limit": {
+                        "context": 64000,
+                        "output": 8192
+                    }
+                }
+            }
+        },
+        "polystrata-xs": {
+            "npm": "@ai-sdk/openai-compatible",
+            "name": "PolyStrata Qwen4 XS (local)",
+            "options": {
+                "baseURL": "http://127.0.0.1:8081/v1",
+                "apiKey": "local",
+                "timeout": 900000,
+                "headerTimeout": 900000,
+                "chunkTimeout": 300000
+            },
+            "models": {
+                "qwen4-35b-a3b-ud-iq2_xs": {
+                    "name": "Qwen4-35B-A3B UD-IQ2_XS",
+                    "tool_call": true,
+                    "reasoning": true,
+                    "capabilities": {
+                        "input": ["text", "image"],
+                        "reasoning": {
+                            "supported": true,
+                            "effort": ["none", "low", "medium", "high", "xhigh"]
+                        }
+                    },
+                    "options": {
+                        "reasoningEffort": "low"
+                    },
+                    "variants": {
+                        "fast": {
+                            "options": { "reasoningEffort": "none" }
+                        },
+                        "think": {
+                            "options": { "reasoningEffort": "high" }
+                        }
+                    },
+                    "limit": {
+                        "context": 32000,
+                        "output": 8192
+                    }
+                }
+            }
+        },
+        "openai": {
+            "models": {
+                "gpt-5.4-mini": {
+                    "options": {
+                        "reasoningEffort": "low",
+                        "textVerbosity": "low"
+                    }
+                },
+                "gpt-5.6-luna": {
+                    "options": {
+                        "reasoningEffort": "low",
+                        "textVerbosity": "low"
+                    }
+                },
+                "gpt-5.6-terra": {
+                    "options": {
+                        "reasoningEffort": "high",
+                        "textVerbosity": "low",
+                        "reasoningSummary": "auto"
+                    },
+                    "variants": {
+                        "fast": {
+                            "reasoningEffort": "low",
+                            "textVerbosity": "low"
+                        },
+                        "think": {
+                            "reasoningEffort": "high",
+                            "textVerbosity": "low"
+                        }
+                    }
+                },
+                "gpt-6-astra": {
+                    "options": {
+                        "reasoningEffort": "high",
+                        "textVerbosity": "low",
+                        "reasoningSummary": "auto"
+                    },
+                    "variants": {
+                        "fast": {
+                            "reasoningEffort": "low",
+                            "textVerbosity": "low"
+                        },
+                        "think": {
+                            "reasoningEffort": "high",
+                            "textVerbosity": "low"
+                        }
+                    }
+                }
+            }
+        },
+        "ollama": {
+            "npm": "@ai-sdk/openai-compatible",
+            "name": "Ollama (local)",
+            "options": {
+                "baseURL": "http://127.0.0.1:11434/v1"
+            },
+            "models": {
+                "qwen3.5:4b": {
+                    "name": "Qwen3.5 4B (executor)",
+                    "tool_call": true,
+                    "reasoning": true,
+                    "capabilities": {
+                        "input": ["text", "image"],
+                        "reasoning": {
+                            "supported": true,
+                            "effort": ["none", "medium", "high"]
+                        }
+                    },
+                    "options": {
+                        "reasoningEffort": "none"
+                    },
+                    "variants": {
+                        "think": {
+                            "options": { "reasoningEffort": "high" }
+                        }
+                    },
+                    "limit": {
+                        "context": 16384,
+                        "output": 4096
+                    }
+                }
+            }
+        }
+    },
+    "agent": {
+        "build": {
+            "mode": "primary",
+            "steps": 10
+        },
+        "plan": {
+            "mode": "primary",
+            "permission": {
+                "edit": "ask",
+                "bash": "ask"
+            }
+        }
+    },
+    // Disabled for local Qwen4: model-router overrides the model and injects a cloud delegation prompt.
+    // Restore the list from the backup to use cloud models again.
+    "plugins": [
+        "@tarquinen/opencode-dcp",
+        "context-mode",
+        "opencode-browser",
+        "opencode-pty",
+        "opencode-vibeguard",
+        "awesome-opencode-market",
+        "@babico/opencode-tps",
+        "opencode-tweaks"
+    ],
+    // Curated local skills only (code-workflow, obsidian-vault, image-workflow).
+    // All 28 original vendor skills are archived in .config/opencode/skills-backup-20261222/skills
+    "skills": {
+        "paths": ["C:/Users/Kikuzen/.config/opencode/skills"]
+    },
+    "mcp": {
+        "computer-use": {
+            "type": "local",
+            "command": [
+                "C:/Users/Kikuzen/AppData/Roaming/npm/open-computer-use.cmd",
+                "mcp"
+            ],
+            "environment": {
+                "OPEN_COMPUTER_USE_ALLOW_GLOBAL_POINTER_FALLBACKS": "1"
+            },
+            "enabled": true
+        },
+        "context7": {
+            "type": "local",
+            "command": [
+                "C:/Program Files/nodejs/npx.cmd",
+                "-y",
+                "@upstash/context7-mcp@latest"
+            ],
+            "enabled": true
+        },
+        "filesystem": {
+            "type": "local",
+            "command": [
+                "C:/Program Files/nodejs/npx.cmd",
+                "-y",
+                "@modelcontextprotocol/server-filesystem",
+                "C:/Users/Kikuzen/Documents/LifeOS"
+            ],
+            "enabled": true
+        },
+        "memory": {
+            "command": [
+                "C:/Program Files/nodejs/npx.cmd",
+                "-y",
+                "@modelcontextprotocol/server-memory"
+            ],
+            "type": "local",
+            "enabled": true
+        },
+        "markitdown": {
+            "type": "local",
+            "command": [
+                "C:/Users/Kikuzen/.local/bin/uvx.exe",
+                "markitdown-mcp"
+            ],
+            "protocol": "legacy",
+            "enabled": true
+        },
+        "word-document-server": {
+            "type": "local",
+            "command": [
+                "C:/Users/Kikuzen/.local/bin/uvx.exe",
+                "--from",
+                "office-word-mcp-server",
+                "word_mcp_server"
+            ],
+            "enabled": true
+        },
+        "github": {
+            "type": "local",
+            "command": [
+                "powershell.exe",
+                "-NoProfile",
+                "-Command",
+                "$t=[Environment]::GetEnvironmentVariable('GITHUB_PERSONAL_ACCESS_TOKEN','User'); docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN=$t ghcr.io/github/github-mcp-server"
+            ],
+            "enabled": true
+        }
+    }
+}
