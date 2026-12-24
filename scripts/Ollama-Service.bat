@@ -1,6 +1,8 @@
 @echo off
 setlocal
 title Ollama Server Control
+rem Context window for all models served by this script (default 4096 is too small)
+set OLLAMA_CONTEXT_LENGTH=32768
 
 :menu
 cls
