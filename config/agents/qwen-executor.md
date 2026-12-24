@@ -1,7 +1,7 @@
 ---
-description: Лёгкий исполнитель для рутинных подзадач (поиск по файлам, мелкие правки, проверки) на qwen3:4b
+description: Лёгкий исполнитель для рутинных подзадач (поиск по файлам, мелкие правки, проверки) на qwen3.5:4b
 mode: subagent
-model: ollama/qwen3:4b
+model: ollama/qwen3.5:4b
 temperature: 0.1
 ---
 
