@@ -2,7 +2,10 @@
 setlocal
 title Ollama Server Control
 rem Context window for all models served by this script (default 4096 is too small)
-set OLLAMA_CONTEXT_LENGTH=32768
+set OLLAMA_CONTEXT_LENGTH=16384
+rem Quantized KV cache + flash attention: keeps qwen3.5:4b fully in 6 GB VRAM
+set OLLAMA_KV_CACHE_TYPE=q8_0
+set OLLAMA_FLASH_ATTENTION=1
 
 :menu
 cls
