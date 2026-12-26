@@ -4,7 +4,7 @@
 
 Что восстанавливается:
 - **PolyStrata**: два режима запуска — XL (`qwen4-35b-a3b-ud-q2_k_xl`, порт 8080, ctx 64k) и XS (`ud-iq2_xs`, порт 8081, ctx 32k)
-- **OpenCode**: конфиг с провайдерами PolyStrata, 3 агента (qwen-coder/executor/reviewer), правила QWEN4-RULES, 5 скиллов, 6 vendor-skills
+- **OpenCode**: конфиг с провайдерами PolyStrata, 1 агент (qwen-coder, без субагентов), правила QWEN4-RULES, 9 скиллов, 6 vendor-skills, 8 плагинов (V2): dcp, context-mode, opencode-browser, opencode-pty, opencode-vibeguard, awesome-opencode-market, @babico/opencode-tps, opencode-tweaks
 - **MCP-серверы**: markitdown, word-document-server, github (Docker + PAT)
 
 ## Требования
@@ -29,7 +29,7 @@ cd polystrata-qwen4-opencode-setup
 ```
 ├── install.ps1          # one-shot установка
 ├── config/              # opencode.jsonc, правила, агенты
-├── skills/              # 5 своих скиллов
+├── skills/              # 9 скиллов: свои 5 + grilling, blast-radius, repo-tidy, show-me (Lancetnik/skills)
 ├── vendor-skills/       # 6 внешних (см. VENDOR-SOURCES.md)
 ├── scripts/             # Bench.py, Service.bat, Switch.ps1
 ├── polystrata/          # start/stop/switch + JSON-конфиги моделей
